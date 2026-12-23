@@ -1,0 +1,16 @@
+# Only the files listed here are published; everything else in this folder stays local.
+/*
+!/.gitignore
+!/README.md
+!/README-share.txt
+!/CHANGELOG.md
+!/LICENSE
+!/LICENSE-EXCEPTION.md
+!/package.json
+!/build.mjs
+!/tidy.mts
+!/link.mts
+!/find-port.mts
+!/resolink/
+!/licences/
+!/test/

@@ -1,0 +1,12 @@
+{
+  "name": "logix-tidier",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lays out unpacked ProtoFlux (Logix) in Resonite neatly and routes the wires with relays",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE AND LICENSE-EXCEPTION.md",
+  "engines": { "node": ">=24" },
+  "scripts": { "build": "node build.mjs", "test": "node test/find-port.mts" },
+  "dependencies": { "elkjs": "0.10.2", "ws": "8.19.0" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}
