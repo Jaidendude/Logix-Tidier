@@ -10,7 +10,7 @@ Windows only. It works from outside the game through ResoniteLink, so no mod loa
 
 - You must be hosting the world, with ResoniteLink switched on (dash > Session tab).
 - Unpack the Logix you want tidied.
-- **Save your world.** Rewiring live Logix can crash it.
+- **Save your world or object you are working on** Rewiring live Logix can crash it.
 
 ## How to use it
 
@@ -27,8 +27,8 @@ If Windows asks about network access, allow it: that is how the tidier hears you
 
 - It adds relays, sometimes a lot of them: a 95-node setup got 278. Check the preview first.
 - After a tidy it checks that every connection still ends in the same place, and tells you if any don't.
-- It never searches other people's avatars.
-- Built for Resonite 2026.12.17.1160. It is still new, so try it on a copy first.
+- THIS CAN MAKE ALREADY SEMI-TIDY PROTOFLUX WORSE. This tool is designed for the ABSOLUTE worst case scenarios where you unpack flux and it's gone to narnia or is horrifically positioned so much so you want to immediately lose the will to live and not work on it. Make sure you check the preview before blindly accepting it! From my testing the preview is almost always spot on. From my testing the undo function works, but as with anything your mileage may vary, keep a backup of the thing you're working on.
+- Built for Resonite 2026.12.17.1160.
 
 See the [changelog](CHANGELOG.md) for what changed in each version.
 
