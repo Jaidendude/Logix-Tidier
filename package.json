@@ -1,8 +1,8 @@
 {
   "name": "logix-tidier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
-  "description": "Lays out unpacked ProtoFlux (Logix) in Resonite neatly and routes the wires with relays",
+  "description": "Lays out unpacked ProtoFlux in Resonite neatly and routes the wires with relays",
   "type": "module",
   "license": "SEE LICENSE IN LICENSE AND LICENSE-EXCEPTION.md",
   "engines": { "node": ">=24" },

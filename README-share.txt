@@ -1,17 +1,17 @@
 DISCLAIMER: this tool was written by AI.
 
 LOGIX TIDIER
-Lays out unpacked ProtoFlux (Logix) neatly and routes the wires with relays. Windows only.
+Lays out unpacked ProtoFlux neatly and routes the wires with relays. Windows only.
 
 BEFORE YOU START
 - You must be hosting the world, with ResoniteLink enabled (dash > Session tab).
-- Unpack the logix you want tidied.
-- SAVE YOUR WORLD. Rewiring live logix can crash it.
+- Unpack the ProtoFlux you want tidied.
+- SAVE YOUR WORLD. Rewiring live ProtoFlux can crash it.
 
 HOW TO USE
 1. Unzip the whole folder somewhere (not inside Program Files).
-2. Double-click Tidy Logix.bat. If Windows warns about it, only run it if you trust who sent it.
-3. Type your username (first time only) and part of the name of the slot holding the logix.
+2. Double-click Tidy Flux.bat. If Windows warns about it, only run it if you trust who sent it.
+3. Type your username (first time only) and part of the name of the slot holding the ProtoFlux.
    It finds your world by itself. If you have several open with ResoniteLink on, it asks which one.
    If Windows asks about network access, allow it: that is how it hears your world. Otherwise you type the port.
 4. Press Enter for tidy, check the preview in your browser (click it to zoom), then type yes.

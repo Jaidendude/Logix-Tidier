@@ -7,7 +7,7 @@ rmSync(here + 'package', { recursive: true, force: true }); mkdirSync(out + 'app
 await build({ entryPoints: [here + 'tidy.mts'], outfile: out + 'app/tidy.mjs', bundle: true, platform: 'node', format: 'esm', minify: true, legalComments: 'none',
   banner: { js: "import{createRequire as __cr}from'node:module';const require=__cr(import.meta.url);" } });
 copyFileSync(process.execPath, out + 'app/node.exe');
-writeFileSync(out + 'Tidy Logix.bat', '@echo off\r\ntitle Logix Tidier\r\n"%~dp0app\\node.exe" "%~dp0app\\tidy.mjs" %*\r\npause\r\n');
+writeFileSync(out + 'Tidy Flux.bat', '@echo off\r\ntitle Logix Tidier\r\n"%~dp0app\\node.exe" "%~dp0app\\tidy.mjs" %*\r\npause\r\n');
 copyFileSync(here + 'README-share.txt', out + 'README.txt');
 copyFileSync(here + 'LICENSE', out + 'LICENSE.txt');
 copyFileSync(here + 'LICENSE-EXCEPTION.md', out + 'LICENSE-EXCEPTION.txt');

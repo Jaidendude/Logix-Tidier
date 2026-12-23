@@ -1,4 +1,4 @@
-// Logix tidier. Double-click "Tidy Logix.bat", or: node tidy.mjs <port or auto> "<slot name>" preview|apply|undo
+// Logix Tidier. Double-click "Tidy Flux.bat", or: node tidy.mjs <port or auto> "<slot name>" preview|apply|undo
 // GNU GPL v3, with an additional permission for elkjs: see LICENSE and LICENSE-EXCEPTION.md
 import { open, PF, rotate } from './link.mts';
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
@@ -149,13 +149,13 @@ function picture(pl: any) {
   const panels = pl.nodes.map((n: any, i: number) => { const [x, y] = pl.pos[i], [a, b] = n.size;
     return `<rect x="${X(x-a/2)}" y="${Y(y+b/2)}" width="${a}" height="${b}"/><text x="${X(x-a/2+4)}" y="${Y(y+b/2-16)}">${esc(plain(n.name).slice(0, 18))}</text>`; }).join('');
   const dots = pl.relays.map((r: any) => `<circle cx="${X(r.x)}" cy="${Y(r.y)}" r="12"/>`).join('');
-  return `<!doctype html><meta charset="utf-8"><title>Logix preview</title><style>body{margin:0;background:#262a32}svg{width:100%;height:auto;cursor:zoom-in}svg.big{width:${Math.round(x1-x0)}px;cursor:zoom-out}
+  return `<!doctype html><meta charset="utf-8"><title>ProtoFlux preview</title><style>body{margin:0;background:#262a32}svg{width:100%;height:auto;cursor:zoom-in}svg.big{width:${Math.round(x1-x0)}px;cursor:zoom-out}
 polyline{fill:none;stroke-width:8}rect{fill:#181c24;stroke:#7896b4;stroke-width:2}text{fill:#f0f0f0;font:13px Arial}circle{fill:#ff963c}</style>
 <svg viewBox="0 0 ${Math.round(x1-x0)} ${Math.round(y1-y0)}" onclick="this.classList.toggle('big')">${wires}${panels}${dots}</svg>`;
 }
 
 // ---------- world ----------
-async function findLogix(s: any, query: string) {
+async function findFlux(s: any, query: string) {
   const root = await s.getSlot('Root', 1, false);
   // a slot matches if its own name, or the name of anything it sits inside, contains the text
   const found: any[] = [], q = query.toLowerCase();
@@ -196,7 +196,7 @@ async function apply(s: any, lg: any, pl: any, file: string, home = false) {
   const qy = { x: 0, y: Math.sin(yaw/2), z: 0, w: Math.cos(yaw/2) }, right = rotate(qy, { x: 1, y: 0, z: 0 });
   const wp = N.map((n: any) => world(n.position.value));
   const med = (k: 'x'|'y'|'z') => wp.map((p: any) => p[k]).sort((a: number, b: number) => a-b)[wp.length >> 1];
-  const anchor = home ? P : { x: med('x'), y: med('y'), z: med('z') }; // where the middle of the tidy logix goes
+  const anchor = home ? P : { x: med('x'), y: med('y'), z: med('z') }; // where the middle of the tidy ProtoFlux goes
   const all = [...pl.pos, ...pl.relays.map((r: any) => [r.x, r.y])];
   const mid = (i: number) => (Math.min(...all.map(v => v[i])) + Math.max(...all.map(v => v[i])))/2;
   const xc = mid(0), yc = mid(1), ylo = Math.min(...all.map(v => v[1]));
@@ -265,7 +265,7 @@ const search = given ? null : findLinks(); // listens while the questions below 
 const nameFile = HERE + 'my-username.txt';
 ME = existsSync(nameFile) ? readFileSync(nameFile, 'utf8').trim() : '';
 if (!ME && !args[1]) { ME = await ask('Your Resonite username (so your own avatar can be searched)'); if (ME) writeFileSync(nameFile, ME); }
-const query = args[1] || await ask('Name (or part of the name) of the slot holding the logix');
+const query = args[1] || await ask('Name (or part of the name) of the slot holding the ProtoFlux');
 async function choosePort() {
   console.log('Looking for your world (up to 20 seconds)');
   const links = await busy(() => search!), title = (l: any) => plain(l.name) || 'unnamed world';
@@ -283,8 +283,8 @@ try {
   const port = given || await choosePort();
   s = await open('ws://localhost:' + port);
   writeFileSync(portFile, port);
-  const found = await findLogix(s, query);
-  if (!found.length) throw new Error('Nothing with that name has logix in it.');
+  const found = await findFlux(s, query);
+  if (!found.length) throw new Error('Nothing with that name has ProtoFlux in it.');
   let pick = found[0];
   if (found.length > 1) { found.forEach((f, i) => console.log(`  ${i+1}. ${f.path}  (${f.count} nodes, ${f.unpacked} unpacked)`));
     pick = found[+(await ask('Which number')) - 1]; if (!pick) throw new Error('No such number.'); }
@@ -298,21 +298,21 @@ try {
   } else {
     const lg = await s.getSlot(pick.id, -1, true);
     const unpacked = nodesOf(lg).filter((n: any) => (n.children || []).some((c: any) => c.name.value === '<NODE_UI>')).length;
-    if (unpacked < nodesOf(lg).length) throw new Error(`Only ${unpacked} of ${nodesOf(lg).length} nodes are unpacked. Unpack the logix first.`);
+    if (unpacked < nodesOf(lg).length) throw new Error(`Only ${unpacked} of ${nodesOf(lg).length} nodes are unpacked. Unpack the ProtoFlux first.`);
     console.log('Working out a layout...');
     const pl = await plan(lg);
     writeFileSync(HERE + 'preview.html', picture(pl));
     console.log(`${pl.nodes.length} nodes, ${pl.wires.length} wires, ${pl.relays.length} new relays, size ${pl.size[0].toFixed(1)} x ${pl.size[1].toFixed(1)} m, about ${pl.behind} wire/panel clips.`);
     const away = await strayed(s, lg);
-    if (away > 5) console.log(`Note: this logix is ${away.toFixed(0)} m away from the slot it is under.`);
+    if (away > 5) console.log(`Note: this ProtoFlux is ${away.toFixed(0)} m away from the slot it is under.`);
     if (mode !== 'preview') {
       let go = mode === 'apply';
       if (!args[2]) { spawn('cmd', ['/c', 'start', '', HERE + 'preview.html'], { detached: true });
-        console.log('\nLook at the preview. SAVE YOUR WORLD before applying: rewiring live logix can crash it.');
+        console.log('\nLook at the preview. SAVE YOUR WORLD before applying: rewiring live ProtoFlux can crash it.');
         go = (await ask('Type yes to apply')).toLowerCase() === 'yes'; }
       if (go) {
         const again = await s.getSlot(pick.id, -1, true);
-        if (JSON.stringify([...connections(again)]) !== JSON.stringify([...connections(lg)])) throw new Error('The logix changed while you were looking. Run again.');
+        if (JSON.stringify([...connections(again)]) !== JSON.stringify([...connections(lg)])) throw new Error('The ProtoFlux changed while you were looking. Run again.');
         const home = away > 5 && !args[2] && (await ask('Bring it back to the slot? (no leaves it where it is)', 'yes')).toLowerCase().startsWith('y');
         await busy(() => apply(s, again, pl, `${HERE}backups/${tag}.${new Date().toISOString().replace(/[:.]/g, '-')}.json`, home));
       } else console.log('Nothing changed.');

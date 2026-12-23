@@ -2,21 +2,21 @@
 
 # Logix Tidier
 
-Lays out unpacked ProtoFlux (Logix) in [Resonite](https://resonite.com/) neatly and routes the wires around the panels with relays. You see a preview before anything changes, and you can undo it.
+Lays out unpacked ProtoFlux in [Resonite](https://resonite.com/) neatly and routes the wires around the panels with relays. You see a preview before anything changes, and you can undo it.
 
 Windows only. It works from outside the game through ResoniteLink, so no mod loader is needed.
 
 ## Before you start
 
 - You must be hosting the world, with ResoniteLink switched on (dash > Session tab).
-- Unpack the Logix you want tidied.
-- **Save your world or object you are working on** Rewiring live Logix can crash it.
+- Unpack the ProtoFlux you want tidied.
+- **Save your world or object you are working on.** Rewiring live ProtoFlux can crash it.
 
 ## How to use it
 
 1. Download the zip from [Releases](https://github.com/Jaidendude/Logix-Tidier/releases) and unzip the whole folder somewhere (not inside Program Files).
-2. Double-click `Tidy Logix.bat`.
-3. Type your username (first time only) and part of the name of the slot holding the Logix. It finds your world by itself, and asks which one if several have ResoniteLink on.
+2. Double-click `Tidy Flux.bat`.
+3. Type your username (first time only) and part of the name of the slot holding the ProtoFlux. It finds your world by itself, and asks which one if several have ResoniteLink on.
 4. Press Enter for tidy, check the preview in your browser (click it to zoom), then type `yes`.
 
 If Windows asks about network access, allow it: that is how the tidier hears your world. Otherwise you can type the port yourself.
