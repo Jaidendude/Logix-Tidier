@@ -12,6 +12,8 @@ Windows only. It works from outside the game through ResoniteLink, so no mod loa
 
 - **THIS CAN MAKE ALREADY SEMI-TIDY PROTOFLUX WORSE**. This tool is designed for the ABSOLUTE worst case scenarios where you unpack flux and it's gone to narnia or is horrifically positioned so much so you want to immediately lose the will to live and not work on it. Make sure you check the preview before blindly accepting it! From my testing the preview is almost always spot on. From my testing the undo function works, but as with anything your mileage may vary, keep a backup of the thing you're working on.
 
+- This is **NOT** meant to be a replacement for keeping your own work tidy. Do not expect it to work perfectly every time. It can make very questionable decisions on where to put things. You will most likely have to do your own work moving nodes around once you have run this tool if you have a lot of unpacked flux.
+
 
 - You must be hosting the world, with ResoniteLink switched on (dash > Session tab).
 - Unpack the ProtoFlux you want tidied.
