@@ -4,6 +4,8 @@
 
 Lays out unpacked ProtoFlux in [Resonite](https://resonite.com/) neatly and routes the wires around the panels with relays. You see a preview before anything changes, and you can undo it.
 
+![Before: ProtoFlux nodes and wires scattered all over the place. After: the same ProtoFlux laid out flat with straight, tidy wires.](docs/before-after.jpg)
+
 Windows only. It works from outside the game through ResoniteLink, so no mod loader is needed.
 
 ## Before you start
