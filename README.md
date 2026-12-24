@@ -17,7 +17,7 @@ Windows only. It works from outside the game through ResoniteLink, so no mod loa
 
 - You must be hosting the world, with ResoniteLink switched on (dash > Session tab).
 - Unpack the ProtoFlux you want tidied.
-- **Save your world or object you are working on.** Rewiring live ProtoFlux can crash it.
+- **Save your world or object you are working on.** Rewiring live ProtoFlux can crash the game or world.
 
 ## How to use it
 
